@@ -1,0 +1,5 @@
+# ninja log v7
+1	18	1796320688655724173	raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-mkdir	db652d12528a7d2c
+1	18	1796320688655724173	/home/int/projects/triad/build/_deps/raylib-subbuild/raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-mkdir	db652d12528a7d2c
+18	37	1796320688674724129	raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-download	dc865b3266916493
+18	37	1796320688674724129	/home/int/projects/triad/build/_deps/raylib-subbuild/raylib-populate-prefix/src/raylib-populate-stamp/raylib-populate-download	dc865b3266916493
