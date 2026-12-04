@@ -1,5 +1,6 @@
 #pragma once
 
+#include "input.h"
 #include <memory>
 
 namespace triad {
@@ -29,5 +30,7 @@ namespace triad {
     private:
         bool isRunning = false;
         std::unique_ptr<Screen> screen;
+
+        Input input;
     };
 }

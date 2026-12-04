@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  GREETING: Hello, world!
+
+tasks:
+  build:
+    aliases: [b]
+    cmds:
+      - btxpack -src=assets -gen=gen/btxpack.h -o=resources/atlas.png -alg=shelf -raylib -macro
+      - cmake --build build
+  run:
+    aliases: [r]
+    cmds:
+      - task: build
+      - ./build/triad
