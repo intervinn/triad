@@ -4,16 +4,17 @@
 
 #include "raylib.h"
 
-#define BTX_ASSETS_CARDS_BARESCENT_PNG (Rectangle){ 0, 0, 65, 80 }
-#define BTX_ASSETS_CARDS_BLUE_PNG (Rectangle){ 0, 80, 65, 80 }
-#define BTX_ASSETS_CARDS_BRS_CNT_RC7_PNG (Rectangle){ 0, 160, 65, 80 }
-#define BTX_ASSETS_CARDS_EMPTY_PNG (Rectangle){ 0, 240, 65, 80 }
-#define BTX_ASSETS_CARDS_EYE_PNG (Rectangle){ 0, 320, 65, 80 }
-#define BTX_ASSETS_CARDS_GREEN_PNG (Rectangle){ 0, 400, 65, 80 }
-#define BTX_ASSETS_CARDS_RED_PNG (Rectangle){ 65, 0, 65, 80 }
-#define BTX_ASSETS_CARDS_SHOPKEEPER_PNG (Rectangle){ 130, 0, 65, 80 }
-#define BTX_ASSETS_CARDS_SLAND_PNG (Rectangle){ 195, 0, 65, 80 }
-#define BTX_ASSETS_CARDS_YELLOW_PNG (Rectangle){ 260, 0, 65, 80 }
+#define BTX_ASSETS_CARDS_BARESCENT_PNG (Rectangle){ 0, 259, 65, 80 }
+#define BTX_ASSETS_CARDS_BLUE_PNG (Rectangle){ 0, 339, 65, 80 }
+#define BTX_ASSETS_CARDS_BRS_CNT_RC7_PNG (Rectangle){ 0, 419, 65, 80 }
+#define BTX_ASSETS_CARDS_EMPTY_PNG (Rectangle){ 65, 259, 65, 80 }
+#define BTX_ASSETS_CARDS_EYE_PNG (Rectangle){ 65, 339, 65, 80 }
+#define BTX_ASSETS_CARDS_GREEN_PNG (Rectangle){ 65, 419, 65, 80 }
+#define BTX_ASSETS_CARDS_RED_PNG (Rectangle){ 130, 259, 65, 80 }
+#define BTX_ASSETS_CARDS_SHOPKEEPER_PNG (Rectangle){ 130, 339, 65, 80 }
+#define BTX_ASSETS_CARDS_SLAND_PNG (Rectangle){ 130, 419, 65, 80 }
+#define BTX_ASSETS_CARDS_YELLOW_PNG (Rectangle){ 195, 259, 65, 80 }
+#define BTX_ASSETS_FRAME_PNG (Rectangle){ 0, 0, 210, 259 }
 
 
 #endif // __BTXPACK_ATLAS_META_H

@@ -6,11 +6,12 @@
 namespace triad {
     class MenuScreen : public triad::Screen {
     public:
-        MenuScreen(Input& input);
+        MenuScreen(Game& game, Input& input);
         void OnEnter() override;
         void Update(float dt) override;
         void Draw() override;
     private:
-        Input& input;
+        Input& m_input;
+        Game& m_game;
     };
 }

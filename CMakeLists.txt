@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(triad LANGUAGES CXX)
 
+set(CMAKE_COLOR_DIAGNOSTICS ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -25,7 +26,7 @@ target_sources(triad PRIVATE
     src/menu.cpp
 )
 
-target_include_directories(triad PRIVATE src gen)
+target_include_directories(triad PRIVATE ./src ./gen)
 target_link_libraries(triad PRIVATE raylib)
 
 add_custom_command(
