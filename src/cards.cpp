@@ -1,8 +1,8 @@
 #include "cards.h"
 #include "input.h"
 #include "raylib.h"
-
 #include "btxpack.h"
+
 #include <algorithm>
 
 const std::vector<triad::Card> triad::kCardRegistry = {
@@ -59,8 +59,12 @@ void triad::BoardScreen::Update(float dt) {
             break;
 
             case triad::CardGameplayMode::Place:
-            
-            SetMode(CardGameplayMode::Wait);
+            if (!m_grid.GetSelected().m_isAir) break;
+            m_grid.Place(m_left.GetCurrent());
+            m_left.Remove();
+            m_left.SelectTop();
+            SetMode(CardGameplayMode::Select);
+            //SetMode(CardGameplayMode::Wait);
             break;
 
             default:
@@ -137,13 +141,13 @@ void triad::CardGrid::Draw(Texture2D atlas, Vector2 position) {
         int r = i / m_rows;
         int c = i % m_rows;
 
-        m_cards[i].Draw(atlas, {position.x + (c * 65) + (4 * (c+1)), position.y + (r * 80) + (2 * (c+1))});
+        m_cards[i].Draw(atlas, {position.x + (c * 65) + (4 * (c+1)), position.y + (r * 80) + (3 * (r+1))});
     }
 
     if (m_isSelectable) {
         int r = m_selected / m_rows;
         int c = m_selected % m_rows;
-        DrawRectangleLinesEx({position.x + (c * 65) + (4 * (c+1)), position.y + (r * 80) + (2 * (c+1)), 65, 80}, 5.0f, WHITE);
+        DrawRectangleLinesEx({position.x + (c * 65) + (4 * (c+1)), position.y + (r * 80) + (3 * (r+1)), 65, 80}, 5.0f, WHITE);
     }
 }
 
@@ -179,6 +183,21 @@ void triad::CardGrid::Up() {
     m_selected = r * cols + c;
 }
 
+void triad::CardGrid::Place(Card card) {
+    m_cards[m_selected] = card;
+}
+
+triad::Card triad::CardGrid::GetSelected() {
+    return m_cards[m_selected];
+}
+
+void triad::CardDeck::SelectTop() {
+    for (int i = 0; i < m_cards.size(); i++) {
+        if (!m_cards[i].m_isAir) {
+            m_current = i;
+        }
+    }
+}
 
 triad::CardDeck::CardDeck() {
     for (int i = 0; i < m_cards.size(); i++) {
@@ -191,11 +210,21 @@ triad::Card triad::CardDeck::GetCurrent() {
 }
 
 void triad::CardDeck::Next() {
-    m_current = (m_current + 1) % m_cards.size();
+    for (int i = m_current; i < m_cards.size(); i++) {
+        if (i != m_current && !m_cards[i].m_isAir) {
+            m_current = i;
+            return;
+        }
+    }
 }
 
 void triad::CardDeck::Back() {
-    m_current = (m_current - 1 + m_cards.size()) % m_cards.size();
+    for (int i = m_current; i >= 0; i--) {
+        if (i != m_current && !m_cards[i].m_isAir) {
+            m_current = i;
+            return;
+        }
+    }
 }
 
 void triad::CardDeck::Draw(Texture2D atlas, Vector2 position) {
@@ -207,4 +236,8 @@ void triad::CardDeck::Draw(Texture2D atlas, Vector2 position) {
     if (m_isSelectable) {
         m_cards[m_current].Draw(atlas, {position.x + 20.0f, position.y + (m_current * 40.0f)});
     }
+}
+
+void triad::CardDeck::Remove() {
+    m_cards[m_current] = {};
 }

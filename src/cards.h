@@ -59,6 +59,9 @@ namespace triad {
             void Right();
             void Up();
             void Down();
+
+            void Place(Card card);
+            Card GetSelected();
             bool m_isSelectable;
         private:
             std::array<Card, 9> m_cards = {};
@@ -75,6 +78,8 @@ namespace triad {
         void Draw();
 
         void Draw(Texture2D atlas, Vector2 position);
+        void Remove();
+        void SelectTop();
         bool m_isSelectable;
     private:
         std::array<Card, 5> m_cards = {};

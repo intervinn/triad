@@ -57,6 +57,11 @@ namespace triad {
     private:
         std::vector<Tween> m_pool;
     };
+
+    class Timer {
+    public:
+        Timer() = default;
+    };
     
     class Game {
     public:
